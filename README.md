@@ -17,6 +17,15 @@ SHA256: `37c7123aede8e77d37367be6f330dca8c9c4d0516237df8d15f21c1e0f7ad83e`
 sha256sum sn30_v247_clean.dat   # check against the hash above
 ```
 
+`fwupdtool` comes with the `fwupd` package, which most Linux
+distros ship (often preinstalled):
+
+```sh
+sudo apt install fwupd      # Debian / Ubuntu
+sudo dnf install fwupd      # Fedora
+sudo pacman -S fwupd        # Arch
+```
+
 1. Put the pad in bootloader mode: hold **L1 + R1 + START**.
 2. Flash it:
 
@@ -26,6 +35,9 @@ sudo fwupdtool install-blob sn30_v247_clean.dat 809393a5a616ceee01c5f132d2bd0860
 
 3. Power-cycle the pad and reconnect it to Linux. It should come
    back streaming `0x30` reports with working IMU.
+
+No Linux handy? The `.dat` is the standard 8BitDo format — their
+own updater app flashes it the same way.
 
 Flashing firmware is at your own risk. This is modified 8BitDo
 stock v2.07; the only change from stock is the patch described in
